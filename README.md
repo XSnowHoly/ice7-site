@@ -1,7 +1,9 @@
-# ice7-site
+# ice7-site · 冰七工坊
 
-静态站点集合仓库。每个站点独立放在 `sites/<站点标识>/` 下，自带页面、资源和说明；仓库根目录只放总说明和 GitHub Pages 入口页。
+冰七工坊的个人 IP 站点仓库。根目录 `index.html` 是主入口，以「冰七工坊」品牌呈现，并重点展示当前主推产品。每个具体站点独立放在 `sites/<站点标识>/` 下，自带页面、资源和说明。
 
+品牌：冰七工坊（ICE7 STUDIO）  
+主推产品：爱丽丝 AI 工具箱  
 仓库地址：`https://github.com/XSnowHoly/ice7-site`
 
 ## 站点一览
@@ -14,7 +16,7 @@
 
 ```
 ice7-site/
-├── index.html              # GitHub Pages 入口页（站点索引）
+├── index.html              # 冰七工坊主页（GitHub Pages 主入口）
 ├── README.md               # 本说明
 └── sites/
     └── alice-toolbox/      # 一个站点 = 一个独立目录

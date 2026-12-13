@@ -3,91 +3,484 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ice7-site · 站点索引</title>
+<meta name="description" content="冰七工坊 —— 把想法做成能用的工具。当前主推产品：爱丽丝 AI 工具箱。" />
+<title>冰七工坊 · 把想法做成能用的工具</title>
 <style>
   :root{
-    --cream:#FFFBF4;
-    --ink:#231A11;
-    --muted:#8A7867;
-    --line:#F0E1CD;
+    --paper:#F6FAFD;
+    --paper-2:#FFFFFF;
+    --ink:#0D2639;
+    --ink-2:#3D5B72;
+    --muted:#7790A3;
+    --ice:#2F80ED;
+    --ice-deep:#1558B0;
+    --ice-soft:#E8F3FF;
+    --cyan:#5BD5E8;
     --amber:#F2A02A;
-    --white:#fff;
-    --shadow:0 18px 46px -18px rgba(122,84,38,.24);
+    --amber-deep:#D97808;
+    --amber-soft:#FFF3E2;
+    --line:rgba(17,73,112,.10);
+    --shadow-sm:0 2px 12px rgba(13,38,57,.06);
+    --shadow-md:0 20px 50px -24px rgba(13,38,57,.30);
+    --shadow-lg:0 40px 90px -40px rgba(13,38,57,.45);
+    --radius:24px;
+    --maxw:1160px;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     margin:0;
-    min-height:100vh;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
     color:var(--ink);
-    background:var(--cream);
-    line-height:1.7;
+    background:var(--paper);
+    line-height:1.75;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   body::before{
     content:"";
     position:fixed;
     inset:0;
-    z-index:-1;
+    z-index:-2;
     background:
-      radial-gradient(900px 520px at 12% -6%, rgba(255,206,140,.55), transparent 62%),
-      radial-gradient(800px 480px at 96% 4%, rgba(255,178,110,.32), transparent 60%),
-      linear-gradient(180deg,#FFFDFA 0%,var(--cream) 55%,#FFF8EE 100%);
+      radial-gradient(900px 540px at 8% -8%, rgba(91,213,232,.20), transparent 62%),
+      radial-gradient(760px 520px at 96% 2%, rgba(47,128,237,.16), transparent 60%),
+      radial-gradient(800px 520px at 50% 108%, rgba(242,160,42,.12), transparent 62%),
+      linear-gradient(180deg,#FFFFFF 0%,var(--paper) 42%,#F1F7FC 100%);
   }
-  .wrap{max-width:900px; margin:0 auto; padding:96px 24px 72px}
-  .brand{display:flex; align-items:center; gap:12px; font-weight:900; font-size:18px; letter-spacing:.2px}
-  .mark{
-    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-    background:linear-gradient(145deg,#FFC35A,#EA850B);color:#fff;
-    box-shadow:0 8px 18px -8px rgba(224,124,10,.85);
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:.45;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 70%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 70%);
   }
-  h1{font-size:clamp(32px,5vw,52px); line-height:1.18; letter-spacing:-1px; margin:44px 0 12px}
-  h1 em{font-style:normal;background:linear-gradient(120deg,#F7AE3C,#D06A00);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--muted); font-size:16px; max-width:620px; margin:0}
-  .section-title{margin:56px 0 18px; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:1.6px}
-  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .card{
-    display:block; padding:24px; border-radius:22px; background:rgba(255,255,255,.86);
-    border:1px solid var(--line); box-shadow:var(--shadow);
-    transition:.25s cubic-bezier(.2,.7,.2,1);
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:#CFE6FF;color:#0B3D73}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(1.5) blur(16px);
+    -webkit-backdrop-filter:saturate(1.5) blur(16px);
+    background:rgba(246,250,253,.78);
+    border-bottom:1px solid var(--line);
   }
-  .card:hover{transform:translateY(-3px); border-color:#E9CFA9}
-  .tag{
-    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.5px;
-    color:var(--amber); background:#FFF1DC; padding:4px 10px; border-radius:999px;
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px;font-size:16px;white-space:nowrap}
+  .brand-mark{
+    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(145deg,#69D9EC,#2F80ED 55%,#1558B0);
+    box-shadow:0 10px 22px -10px rgba(21,88,176,.85),inset 0 1px 0 rgba(255,255,255,.6);
   }
-  .card h2{font-size:19px; margin:14px 0 6px}
-  .card p{margin:0; color:var(--muted); font-size:14px}
-  .card .arrow{display:inline-block; margin-top:18px; font-size:13px; font-weight:700; color:#D97808}
-  footer{margin-top:72px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px}
-  code{background:#FFF1DC; padding:2px 6px; border-radius:6px; font-size:12px}
+  .brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:1.6px;line-height:1.1}
+  .nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+  .nav-links a{font-size:13.5px;color:var(--ink-2);padding:8px 14px;border-radius:999px;transition:.22s}
+  .nav-links a:hover{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .nav-cta{
+    margin-left:8px;padding:9px 18px !important;border-radius:999px;
+    background:linear-gradient(145deg,#FFB95E,#E7860D);color:#fff !important;font-weight:700;
+    box-shadow:0 12px 24px -12px rgba(217,120,8,.9);
+  }
+  .nav-cta:hover{transform:translateY(-1px);filter:brightness(1.04)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:86px 0 92px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.82);border:1px solid var(--line);
+    font-size:12px;font-weight:700;letter-spacing:1.1px;color:var(--ice-deep);
+    box-shadow:var(--shadow-sm);
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(91,213,232,.22)}
+  h1{
+    font-size:clamp(38px,5.6vw,66px);line-height:1.14;letter-spacing:-1.8px;font-weight:900;
+    margin:28px 0 0;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(115deg,#2F80ED 0%,#1558B0 52%,#0B3D73 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:22px 0 0;max-width:570px;font-size:16.5px;line-height:1.9;color:var(--ink-2)}
+  .lede strong{color:var(--ink);font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+    font-size:14.5px;font-weight:700;transition:.28s cubic-bezier(.2,.7,.2,1);border:1px solid transparent;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-primary{
+    background:linear-gradient(145deg,#54C6FF,#2F80ED 52%,#1558B0);color:#fff;
+    box-shadow:0 16px 32px -14px rgba(21,88,176,.9);
+  }
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#BFD9EC}
+  .hero-foot{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+  .hero-foot div{font-size:12.5px;color:var(--muted)}
+  .hero-foot b{display:block;font-size:15px;color:var(--ink);font-weight:800;letter-spacing:.2px}
+
+  /* hero visual */
+  .hero-visual{position:relative;min-height:460px;display:grid;place-items:center}
+  .orb{
+    position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#8EE8F5 0%,#54B8F0 34%,#2F80ED 62%,rgba(47,128,237,0) 72%);
+    filter:blur(2px);opacity:.55;animation:float 9s ease-in-out infinite;
+  }
+  .orb-2{
+    position:absolute;width:260px;height:260px;border-radius:50%;right:-30px;bottom:10px;
+    background:radial-gradient(circle,#FFD79A,rgba(242,160,42,0) 70%);opacity:.45;
+    animation:float 7s ease-in-out infinite reverse;
+  }
+  .mock{
+    position:relative;width:min(100%,470px);border-radius:26px;overflow:hidden;
+    background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow-lg);backdrop-filter:blur(10px);
+    transform:rotate(-2deg);
+  }
+  .mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:#D7E4EE}
+  .mock-bar i:nth-child(1){background:#FFB4A2}
+  .mock-bar i:nth-child(2){background:#FFD79A}
+  .mock-bar i:nth-child(3){background:#9FE0C8}
+  .mock-bar span{margin-left:auto;font-size:10.5px;letter-spacing:1.2px;color:var(--muted);font-weight:700}
+  .mock-body{padding:22px}
+  .mock-title{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .mock-title span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px}
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .tile{
+    padding:18px 16px;border-radius:18px;border:1px solid var(--line);background:#fff;
+    min-height:112px;position:relative;overflow:hidden;
+  }
+  .tile::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-22px;bottom:-26px;background:var(--ice-soft)}
+  .tile:nth-child(2)::after{background:#FFF3E2}
+  .tile:nth-child(3)::after{background:#E9FBF7}
+  .tile:nth-child(4)::after{background:#F1F0FF}
+  .tile b{position:relative;z-index:1;font-size:14px;font-weight:800}
+  .tile small{position:relative;z-index:1;display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+  .tile .ic{position:relative;z-index:1;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--ice-soft);color:var(--ice-deep);margin-bottom:12px}
+  .tile:nth-child(2) .ic{background:var(--amber-soft);color:var(--amber-deep)}
+  .tile:nth-child(3) .ic{background:#E9FBF7;color:#12806D}
+  .tile:nth-child(4) .ic{background:#F1F0FF;color:#5B4BC4}
+  .float-chip{
+    position:absolute;padding:10px 15px;border-radius:14px;background:#fff;border:1px solid var(--line);
+    box-shadow:var(--shadow-md);font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;
+  }
+  .float-chip .pip{width:16px;height:16px;border-radius:6px;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber-deep);font-size:9px}
+  .chip-a{top:36px;left:-12px;transform:rotate(-5deg)}
+  .chip-b{right:-16px;bottom:70px;transform:rotate(4deg)}
+  .chip-b .pip{background:var(--ice-soft);color:var(--ice-deep)}
+
+  /* ---------- strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+  .strip-in{max-width:var(--maxw);margin:0 auto;padding:20px 28px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .strip-label{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted);white-space:nowrap}
+  .strip-items{display:flex;gap:10px;flex-wrap:wrap}
+  .strip-items span{
+    padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-2);font-weight:600;
+  }
+
+  /* ---------- section base ---------- */
+  section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:44px}
+  .kicker{font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--ice-deep);text-transform:uppercase}
+  h2{font-size:clamp(28px,3.6vw,44px);line-height:1.22;letter-spacing:-.9px;margin:12px 0 12px;font-weight:900}
+  .section-head p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+  /* ---------- product ---------- */
+  .product-card{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:0;overflow:hidden;
+    border-radius:30px;background:#fff;border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);
+  }
+  .product-visual{
+    position:relative;min-height:430px;padding:40px;
+    background:
+      radial-gradient(600px 300px at 15% 10%,rgba(255,214,154,.55),transparent 60%),
+      linear-gradient(145deg,#FFF9EF,#FFE9C9);
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .product-visual::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(217,120,8,.16) 1px,transparent 1px);
+    background-size:18px 18px;opacity:.35;
+  }
+  .preview{
+    position:relative;width:100%;max-width:420px;border-radius:20px;overflow:hidden;background:#fff;
+    box-shadow:0 30px 60px -28px rgba(120,70,10,.45);transform:rotate(2deg);
+  }
+  .preview-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #F3E5D0;background:#FFFCF7}
+  .preview-top b{font-size:11px;color:#8A6A46;letter-spacing:.6px}
+  .preview-top span{margin-left:auto;font-size:9.5px;color:#B09072;letter-spacing:1px}
+  .preview-body{padding:18px}
+  .preview-hero{height:92px;border-radius:14px;background:linear-gradient(120deg,#FFD79A,#F2A02A);display:flex;align-items:center;padding:0 20px;color:#fff;font-weight:900;font-size:17px;letter-spacing:.3px}
+  .preview-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+  .preview-row div{height:54px;border-radius:11px;background:#FFF6E9;border:1px solid #F5E3CB}
+  .preview-row div:nth-child(2){background:#FFF0DA}
+  .preview-row div:nth-child(3){background:#FFE7C4}
+  .preview-lines{margin-top:12px;display:grid;gap:7px}
+  .preview-lines i{height:7px;border-radius:99px;background:#F3E7D7}
+  .preview-lines i:nth-child(2){width:78%}
+  .preview-lines i:nth-child(3){width:56%}
+  .product-badge{
+    position:absolute;left:26px;top:26px;padding:7px 13px;border-radius:999px;background:#fff;
+    color:var(--amber-deep);font-size:11px;font-weight:800;letter-spacing:1px;box-shadow:var(--shadow-sm);
+  }
+  .product-copy{padding:56px 52px;display:flex;flex-direction:column;justify-content:center}
+  .product-copy h3{font-size:clamp(28px,3.2vw,40px);line-height:1.2;letter-spacing:-.8px;margin:14px 0 14px}
+  .product-copy p{margin:0;color:var(--ink-2);font-size:15px}
+  .features{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:12px}
+  .features li{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:var(--ink-2)}
+  .features svg{flex:0 0 auto;width:18px;height:18px;margin-top:3px;color:var(--amber-deep)}
+  .features b{color:var(--ink)}
+
+  /* ---------- works ---------- */
+  .works{background:rgba(255,255,255,.45);border-top:1px solid var(--line)}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .work{
+    min-height:188px;padding:26px;border-radius:22px;border:1px dashed #C7DCEB;
+    background:rgba(255,255,255,.6);display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .work .num{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--muted)}
+  .work h3{font-size:18px;margin:12px 0 6px}
+  .work p{font-size:13px;color:var(--muted);margin:0}
+  .work.soon{background:linear-gradient(145deg,rgba(232,243,255,.85),rgba(255,255,255,.7))}
+  .work.soon .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--ice-deep);background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px;width:max-content}
+
+  /* ---------- about / cta ---------- */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+  .about-mark{
+    width:100%;aspect-ratio:1;border-radius:34px;
+    background:linear-gradient(150deg,#E6F6FF,#BFE3FA 48%,#E8F3FF);
+    border:1px solid #fff;box-shadow:var(--shadow-md);
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .about-mark::before,.about-mark::after{content:"";position:absolute;border:1px solid rgba(21,88,176,.14);border-radius:50%;width:74%;height:74%}
+  .about-mark::after{width:48%;height:48%}
+  .about-mark span{font-size:clamp(54px,9vw,104px);font-weight:900;letter-spacing:-6px;color:var(--ice-deep);opacity:.9}
+  .about-copy h2{margin-top:10px}
+  .about-copy p{color:var(--ink-2);font-size:15px;margin:0 0 14px}
+  .quote{
+    margin-top:26px;padding:18px 22px;border-left:3px solid var(--amber);background:var(--amber-soft);
+    border-radius:0 14px 14px 0;font-size:14px;color:#7A531E;font-weight:600;
+  }
+
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:12.5px}
+  .foot-in{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot-in a{color:var(--ice-deep);font-weight:700}
+
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;scroll-behavior:auto !important}}
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;padding-top:64px;gap:24px}
+    .hero-visual{min-height:400px}
+    .product-card{grid-template-columns:1fr}
+    .product-visual{min-height:340px}
+    .product-copy{padding:40px 32px}
+    .work-grid{grid-template-columns:1fr 1fr}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .about-mark{max-width:360px}
+  }
+  @media (max-width:640px){
+    .wrap,.nav-in,.strip-in,.foot-in{padding-left:18px;padding-right:18px}
+    .nav-links a:not(.nav-cta){display:none}
+    .hero{padding:52px 0 64px}
+    h1{letter-spacing:-1.1px}
+    .mock{transform:none}
+    .chip-a{left:0}
+    .chip-b{right:0}
+    section{padding:68px 0}
+    .work-grid{grid-template-columns:1fr}
+    .product-copy{padding:34px 24px}
+    .product-visual{padding:28px 20px}
+  }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="冰七工坊首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/>
+          <path d="M9 4.5 12 7l3-2.5M9 19.5l3-2.5 3 2.5"/>
+        </svg>
       </span>
-      <span>ice7-site</span>
+      <span>冰七工坊<small>ICE7 STUDIO</small></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#product">主推产品</a>
+      <a href="#works">更多作品</a>
+      <a href="#about">关于</a>
+      <a class="nav-cta" href="sites/alice-toolbox/">打开工具箱</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> ICE7 STUDIO · 冰七工坊</div>
+      <h1>把想法，<br><em>做成能用的工具。</em></h1>
+      <p class="lede">这里是冰七工坊的个人主页。我持续把零散的想法整理成真正能上手的产品与页面。当前主推 <strong>爱丽丝 AI 工具箱</strong> —— 一个为 AI 工作流而生的轻量工具集合。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="sites/alice-toolbox/">
+          探索爱丽丝 AI 工具箱
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#about">了解冰七工坊</a>
+      </div>
+      <div class="hero-foot">
+        <div><b>独立出品</b>从构想到上线</div>
+        <div><b>轻量易用</b>打开浏览器就能用</div>
+        <div><b>持续更新</b>作品与文档同步生长</div>
+      </div>
     </div>
 
-    <h1>静态站点<em>集合</em></h1>
-    <p class="lede">这里汇集多个独立的静态页面。每个站点都有自己的目录、资源和说明，互不干扰。</p>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="orb-2"></div>
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i><span>ICE7 / WORKSPACE</span></div>
+        <div class="mock-body">
+          <div class="mock-title">爱丽丝 AI 工具箱 <span>MODULES</span></div>
+          <div class="mock-grid">
+            <div class="tile">
+              <div class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg></div>
+              <b>无限画布</b><small>自由组织灵感</small>
+            </div>
+            <div class="tile">
+              <div class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+              <b>项目管理</b><small>让进度清晰可见</small>
+            </div>
+            <div class="tile">
+              <div class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.1L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.8-.9z"/></svg></div>
+              <b>工具箱</b><small>常用能力聚合</small>
+            </div>
+            <div class="tile">
+              <div class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+              <b>设置</b><small>按习惯调整</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="pip">AI</span> 轻量化工作流</div>
+      <div class="float-chip chip-b"><span class="pip">✦</span> 持续迭代中</div>
+    </div>
+  </section>
 
-    <div class="section-title">SITES</div>
-    <div class="grid">
-      <a class="card" href="sites/alice-toolbox/">
-        <span class="tag">alice-toolbox</span>
-        <h2>爱丽丝 AI 工具箱 · 使用教程</h2>
-        <p>无限画布、项目管理、工具箱等模块的上手指南与文档入口。</p>
-        <span class="arrow">打开站点 →</span>
-      </a>
+  <div class="strip">
+    <div class="strip-in">
+      <span class="strip-label">核心模块</span>
+      <div class="strip-items">
+        <span>无限画布</span><span>项目管理</span><span>工具箱</span><span>设置</span><span>使用教程</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="product" class="wrap">
+    <div class="section-head">
+      <div class="kicker">FEATURED PRODUCT</div>
+      <h2>当前主推产品</h2>
+      <p>一个入口，串起从灵感整理到实际使用的完整路径。</p>
     </div>
 
-    <footer>
-      新增站点请放在 <code>sites/&lt;站点标识&gt;/</code>，并同步更新 <code>README.md</code> 与本页。
-    </footer>
-  </main>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-badge">MAIN PRODUCT</div>
+        <div class="preview" aria-hidden="true">
+          <div class="preview-top"><b>爱丽丝 AI 工具箱</b><span>GUIDE / HOME</span></div>
+          <div class="preview-body">
+            <div class="preview-hero">把常用的 AI 能力，放进一个工具箱</div>
+            <div class="preview-row"><div></div><div></div><div></div></div>
+            <div class="preview-lines"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-copy">
+        <div class="kicker">爱丽丝 AI 工具箱</div>
+        <h3>为 AI 工作流而生的<br>轻量工具集合</h3>
+        <p>从无限画布到项目管理，从常用工具聚合到个性化设置，把原本分散的步骤收拢到一个清晰的工作台里。附带完整使用教程，打开就能上手。</p>
+        <ul class="features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>四大模块</b>：画布、项目、工具箱、设置，各司其职</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>零构建部署</b>：纯静态页面，打开浏览器即可使用</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>配套教程</b>：模块说明与文档入口一应俱全</span></li>
+        </ul>
+        <a class="btn btn-primary" href="sites/alice-toolbox/">
+          查看产品与教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">MORE WORKS</div>
+        <h2>更多作品</h2>
+        <p>这里会持续收录冰七工坊的其他页面、实验与工具。新的站点会逐个补上。</p>
+      </div>
+      <div class="work-grid">
+        <div class="work">
+          <div>
+            <div class="num">01 / PRODUCT</div>
+            <h3>爱丽丝 AI 工具箱</h3>
+            <p>AI 工作流工具集合与完整使用教程。</p>
+          </div>
+          <a class="btn btn-ghost" href="sites/alice-toolbox/">前往站点 →</a>
+        </div>
+        <div class="work soon">
+          <div>
+            <div class="num">02 / COMING</div>
+            <h3>更多工具页面</h3>
+            <p>正在构思中的轻量工具与效率页面。</p>
+          </div>
+          <span class="tag">即将上线</span>
+        </div>
+        <div class="work soon">
+          <div>
+            <div class="num">03 / COMING</div>
+            <h3>实践与笔记</h3>
+            <p>关于产品、设计和 AI 使用的经验沉淀。</p>
+          </div>
+          <span class="tag">即将上线</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="about-grid">
+      <div class="about-mark" aria-hidden="true"><span>冰七</span></div>
+      <div class="about-copy">
+        <div class="kicker">ABOUT</div>
+        <h2>关于冰七工坊</h2>
+        <p>冰七工坊是冰七的个人作品空间。这里不堆砌概念，只放真正能打开、能使用、能解决问题的东西。</p>
+        <p>从一个小工具到一套完整教程，每个作品都遵循同样的原则：足够轻、足够清楚、足够有用。</p>
+        <div class="quote">“把想法做成能用的工具。”</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>© 2026 冰七工坊 · ICE7 STUDIO</div>
+    <div><a href="https://github.com/XSnowHoly/ice7-site" target="_blank" rel="noopener">GitHub</a> · <a href="sites/alice-toolbox/">爱丽丝 AI 工具箱</a></div>
+  </div>
+</footer>
+
 </body>
 </html>
