@@ -92,7 +92,7 @@
   .nav-cta:hover{transform:translateY(-1px);filter:brightness(1.04)}
 
   /* ---------- hero ---------- */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:86px 0 92px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:86px;padding-bottom:92px}
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 11px;border-radius:999px;
     background:rgba(255,255,255,.82);border:1px solid var(--line);
@@ -191,7 +191,7 @@
   }
 
   /* ---------- section base ---------- */
-  section{padding:96px 0}
+  section{padding-top:96px;padding-bottom:96px}
   .section-head{max-width:640px;margin-bottom:44px}
   .kicker{font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--ice-deep);text-transform:uppercase}
   h2{font-size:clamp(28px,3.6vw,44px);line-height:1.22;letter-spacing:-.9px;margin:12px 0 12px;font-weight:900}
@@ -294,15 +294,20 @@
   @media (max-width:640px){
     .wrap,.nav-in,.strip-in,.foot-in{padding-left:18px;padding-right:18px}
     .nav-links a:not(.nav-cta){display:none}
-    .hero{padding:52px 0 64px}
+    .nav-cta{padding:8px 14px !important;margin-left:4px}
+    .hero{padding-top:52px;padding-bottom:64px}
     h1{letter-spacing:-1.1px}
+    .actions{flex-direction:column}
+    .btn{width:100%;justify-content:center}
     .mock{transform:none}
-    .chip-a{left:0}
-    .chip-b{right:0}
-    section{padding:68px 0}
+    .float-chip{display:none}
+    section{padding-top:68px;padding-bottom:68px}
     .work-grid{grid-template-columns:1fr}
     .product-copy{padding:34px 24px}
     .product-visual{padding:28px 20px}
+    .preview-hero{height:auto;min-height:76px;font-size:14px;padding:12px 14px}
+    .preview-top b{font-size:10px}
+    .hero-foot{gap:14px 22px}
   }
 </style>
 </head>
