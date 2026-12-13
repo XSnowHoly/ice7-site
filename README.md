@@ -1,82 +1,50 @@
-# 爱丽丝 AI 工具箱 · 使用教程
+# ice7-site
 
-这是一个纯静态网页，没有任何后端、数据库和构建步骤。双击 `index.html` 就能打开，也可以直接丢到任意静态托管上跑起来。
+静态站点集合仓库。每个站点独立放在 `sites/<站点标识>/` 下，自带页面、资源和说明；仓库根目录只放总说明和 GitHub Pages 入口页。
 
 仓库地址：`https://github.com/XSnowHoly/ice7-site`
+
+## 站点一览
+
+| 站点 | 标识 | 本地路径 | 线上地址 |
+| --- | --- | --- | --- |
+| 爱丽丝 AI 工具箱 · 使用教程 | `alice-toolbox` | `sites/alice-toolbox/` | https://xsnowholy.github.io/ice7-site/sites/alice-toolbox/ |
 
 ## 目录结构
 
 ```
 ice7-site/
-├── index.html          # 唯一页面，样式与脚本都内联在里面
-├── assets/
-│   └── overview.png    # 首页界面总览截图
-└── README.md           # 本说明
+├── index.html              # GitHub Pages 入口页（站点索引）
+├── README.md               # 本说明
+└── sites/
+    └── alice-toolbox/      # 一个站点 = 一个独立目录
+        ├── index.html
+        ├── assets/
+        │   └── overview.png
+        └── README.md       # 该站点的说明与部署方式
 ```
 
 ## 本地预览
 
-- 直接双击 `index.html`；或
-- 在目录下起一个本地服务：`python3 -m http.server 8000`，浏览器打开 `http://localhost:8000`
+在仓库根目录启动静态服务：
 
-## 上线部署（任选其一）
-
-### 方式一：Vercel（最快，免费）
-
-1. 打开 https://vercel.com 并登录
-2. 新建项目，把整个「爱丽丝AI工具箱-网站包」文件夹拖进去（或上传 zip）
-3. 框架预设选 `Other`，构建命令留空，输出目录留空
-4. 点击 Deploy，几十秒后拿到 `https://xxx.vercel.app` 的正式域名
-5. 需要绑定自己的域名，在 Project → Settings → Domains 里添加
-
-### 方式二：Netlify（拖拽即上线）
-
-1. 打开 https://app.netlify.com/drop
-2. 把「爱丽丝AI工具箱-网站包」整个文件夹拖到页面上
-3. 立即得到一个 `https://xxx.netlify.app` 地址，后续可在面板里改域名和 HTTPS
-
-### 方式三：自己的服务器 / 宝塔 / Nginx
-
-1. 把文件夹内容上传到站点根目录，例如 `/www/wwwroot/alice-guide/`
-2. Nginx 配置示例：
-
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;
-    root /www/wwwroot/alice-guide;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    # 静态资源缓存
-    location /assets/ {
-        expires 30d;
-        add_header Cache-Control "public";
-    }
-}
+```bash
+python -m http.server 8000
 ```
 
-3. 用 certbot 或宝塔面板一键申请 HTTPS 证书即可
+- 入口页：http://localhost:8000/
+- 各站点：`http://localhost:8000/sites/<站点标识>/`
 
-### 方式四：GitHub Pages
+## 新增一个站点
 
-1. 本仓库文件已在 `main` 分支根目录
-2. Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/ (root)`
-3. 稍等一分钟，访问 `https://xsnowholy.github.io/ice7-site/`
+1. 新建 `sites/<站点标识>/`，推荐使用小写英文和连字符，例如 `sites/my-new-page/`
+2. 把页面放进该目录；图片等静态资源放到该目录自己的 `assets/` 下，使用相对路径引用，避免站点之间互相依赖
+3. 在该目录写一个 `README.md`，说明站点用途和部署方式
+4. 更新本文件的「站点一览」和根目录 `index.html` 的站点卡片
 
-> 若部署在子路径（如 `https://xxx.github.io/alice/`），保持 `assets/overview.png` 这种相对路径即可正常显示，无需改动。
+## 部署
 
-## 后续修改
+- **GitHub Pages**：Settings → Pages → Source 选 `Deploy from a branch`，分支 `main` / 目录 `/ (root)`。入口页在仓库根，各站点按 `/sites/<站点标识>/` 访问
+- **Vercel / Netlify / 自有服务器**：把对应的 `sites/<站点标识>/` 目录作为站点根目录部署即可，不需要构建步骤
 
-- **改文字 / 配色**：直接编辑 `index.html`。样式在顶部 `<style>` 里，`:root` 中的变量控制主色（`--amber`、`--cream` 等），改一处全站生效
-- **换截图**：用同名文件替换 `assets/overview.png` 即可
-- **加章节**：复制现有 `<article class="mod">…</article>` 或 `<a class="toc-row">…</a>` 结构，改标题和链接
-
-## 说明
-
-- 页面里的字体从 `miaoda.feishu.cn` 加载 Noto Sans SC；加载失败会自动回退到系统字体（苹方 / 微软雅黑），不影响排版和功能
-- 页面内的「无限画布」「工具箱」等按钮跳转的是飞书知识库文档，是否能打开取决于那些文档的分享权限；如果对外开放，需要把这些文档也设为「获得链接可阅读」
-- 无任何统计脚本、Cookie 或第三方追踪
+站点内部的修改与注意事项见各自的 `README.md`。
