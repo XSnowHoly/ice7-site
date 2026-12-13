@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>爱丽丝 AI 工具箱 · 使用教程</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" />
+<style>
+  :root{
+    --cream:#FFFBF4;
+    --cream-2:#FDF4E7;
+    --ink:#231A11;
+    --ink-2:#4A3B2C;
+    --muted:#8A7867;
+    --line:#F0E1CD;
+    --amber:#F2A02A;
+    --amber-deep:#DD7A08;
+    --amber-soft:#FFF1DC;
+    --white:#fff;
+    --shadow-sm:0 2px 10px rgba(122,84,38,.06);
+    --shadow-md:0 18px 46px -18px rgba(122,84,38,.24);
+    --shadow-lg:0 40px 90px -40px rgba(122,84,38,.38);
+    --r:24px;
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+      radial-gradient(900px 520px at 12% -6%, rgba(255,206,140,.55), transparent 62%),
+      radial-gradient(800px 480px at 96% 4%, rgba(255,178,110,.32), transparent 60%),
+      radial-gradient(760px 520px at 50% 108%, rgba(255,220,175,.42), transparent 62%),
+      linear-gradient(180deg,#FFFDFA 0%,var(--cream) 42%,#FFF8EE 100%);
+  }
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  ::selection{background:#FFDFAE; color:#3A2410}
+
+  /* ============ 顶部导航 ============ */
+  .nav{
+    position:sticky; top:0; z-index:60;
+    backdrop-filter:saturate(1.4) blur(14px);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    background:rgba(255,251,244,.78);
+    border-bottom:1px solid rgba(240,225,205,.85);
+  }
+  .nav-in{
+    max-width:var(--maxw); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; gap:18px;
+  }
+  .brand{display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.2px; font-size:16px}
+  .brand-mark{
+    width:32px; height:32px; border-radius:11px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#FFC35A,#EA850B);
+    box-shadow:0 8px 18px -8px rgba(224,124,10,.85), inset 0 1px 0 rgba(255,255,255,.65);
+    color:#fff;
+  }
+  .brand-mark svg{width:17px;height:17px}
+  .brand small{display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.6px; line-height:1.2}
+  .nav-links{display:flex; gap:6px; margin-left:auto; align-items:center}
+  .nav-links a{
+    font-size:13.5px; color:var(--ink-2); padding:8px 13px; border-radius:999px;
+    transition:.25s; white-space:nowrap;
+  }
+  .nav-links a:hover{background:#fff; box-shadow:var(--shadow-sm); color:var(--ink)}
+  .nav-cta{
+    margin-left:6px; padding:9px 18px !important; border-radius:999px;
+    background:linear-gradient(145deg,#F9B54B,#E7860D); color:#fff !important;
+    font-weight:700; font-size:13.5px;
+    box-shadow:0 12px 24px -12px rgba(224,124,10,.9);
+  }
+  .nav-cta:hover{transform:translateY(-1px); filter:brightness(1.04)}
+
+  /* ============ Hero ============ */
+  .hero{max-width:var(--maxw); margin:0 auto; padding:78px 28px 8px; text-align:center}
+  .chip{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:7px 16px 7px 12px; border-radius:999px;
+    background:rgba(255,255,255,.85); border:1px solid var(--line);
+    font-size:12.5px; color:var(--ink-2); letter-spacing:.4px;
+    box-shadow:var(--shadow-sm);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--amber); box-shadow:0 0 0 4px rgba(242,160,42,.18)}
+  h1{
+    font-size:clamp(34px,5.2vw,62px);
+    line-height:1.16; letter-spacing:-1.4px; font-weight:900;
+    margin:26px 0 0;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,#F7AE3C 0%,#E27C05 55%,#D06A00 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lede{
+    margin:20px auto 0; max-width:640px; color:var(--muted);
+    font-size:16.5px; line-height:1.85; font-weight:400;
+  }
+  .hero-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:32px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 26px; border-radius:999px; font-size:14.5px; font-weight:700;
+    transition:.28s cubic-bezier(.2,.7,.2,1); border:1px solid transparent;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-primary{
+    background:linear-gradient(145deg,#FBB955,#E4800A); color:#fff;
+    box-shadow:0 18px 34px -16px rgba(224,124,10,.95);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 24px 40px -16px rgba(224,124,10,1)}
+  .btn-ghost{background:rgba(255,255,255,.9); border-color:var(--line); color:var(--ink-2); box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-2px); background:#fff; box-shadow:var(--shadow-md)}
+
+  .hero-stats{
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    margin:44px auto 0; max-width:760px;
+    background:rgba(255,255,255,.7); border:1px solid var(--line);
+    border-radius:20px; box-shadow:var(--shadow-sm); overflow:hidden;
+  }
+  .stat{flex:1 1 0; min-width:150px; padding:18px 12px; text-align:center; position:relative}
+  .stat + .stat::before{content:""; position:absolute; left:0; top:22%; height:56%; width:1px; background:var(--line)}
+  .stat b{display:block; font-size:22px; font-weight:900; letter-spacing:-.4px}
+  .stat span{font-size:12px; color:var(--muted); letter-spacing:.5px}
+
+  /* ============ 通用 section ============ */
+  .section{max-width:var(--maxw); margin:0 auto; padding:78px 28px 0}
+  .sec-head{display:flex; align-items:flex-end; gap:18px; margin-bottom:30px}
+  .sec-num{
+    font-size:12px; font-weight:900; letter-spacing:1.6px; color:var(--amber-deep);
+    padding-bottom:6px; min-width:34px;
+  }
+  .sec-title h2{margin:0; font-size:clamp(23px,3vw,31px); letter-spacing:-.7px; line-height:1.3; font-weight:900}
+  .sec-title p{margin:7px 0 0; color:var(--muted); font-size:14px}
+  .sec-line{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); margin-bottom:10px}
+
+  /* ============ 界面总览 ============ */
+  .shot-wrap{position:relative; padding:10px; border-radius:28px; background:linear-gradient(160deg,#FFE9C8,#FFF8EC 45%,#FFEFD8); box-shadow:var(--shadow-lg); border:1px solid #F6E3C7}
+  .shot-bar{display:flex; align-items:center; gap:7px; padding:8px 10px 12px}
+  .shot-bar i{width:9px;height:9px;border-radius:50%;background:#EFD6B2; display:block}
+  .shot-bar i:nth-child(1){background:#F3B4A0}
+  .shot-bar i:nth-child(2){background:#F6D08C}
+  .shot-bar i:nth-child(3){background:#CBDFB4}
+  .shot-bar span{margin-left:10px; font-size:11.5px; color:#A08B73; letter-spacing:.5px}
+  .shot{
+    border-radius:18px; overflow:hidden; cursor:zoom-in; background:#fff;
+    border:1px solid #F3E2C9;
+  }
+  .shot img{width:100%; height:auto; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover img{transform:scale(1.012)}
+  .shot-cap{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:12px 6px 2px; font-size:12.5px; color:#9A8468;
+  }
+  .shot-cap b{color:var(--ink-2); font-weight:700}
+  .zoom-hint{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+
+  /* ============ 快速开始 ============ */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .step{
+    position:relative; padding:26px 24px 24px; border-radius:var(--r);
+    background:rgba(255,255,255,.86); border:1px solid var(--line);
+    box-shadow:var(--shadow-sm); transition:.35s cubic-bezier(.2,.7,.2,1);
+  }
+  .step:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#EBD3B2}
+  .step-ico{
+    width:44px;height:44px;border-radius:14px; display:grid; place-items:center;
+    background:var(--amber-soft); color:var(--amber-deep); margin-bottom:16px;
+  }
+  .step-ico svg{width:21px;height:21px}
+  .step-no{
+    position:absolute; top:22px; right:24px; font-size:34px; font-weight:900;
+    color:#F7E7D0; letter-spacing:-2px; line-height:1;
+  }
+  .step h3{margin:0 0 8px; font-size:16.5px; font-weight:900; letter-spacing:-.2px}
+  .step p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.8}
+  .step code{
+    font-family:"SFMono-Regular",Consolas,monospace; font-size:12.5px;
+    background:#FFF3DF; color:#A9630B; padding:1.5px 6px; border-radius:6px;
+  }
+
+  /* ============ 下载卡片 ============ */
+  .dl{
+    margin-top:22px; padding:32px; border-radius:28px; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#2C1D0E 0%,#43280D 46%,#5A340C 100%);
+    color:#FFF6E8; box-shadow:var(--shadow-lg);
+  }
+  .dl::after{
+    content:""; position:absolute; right:-90px; top:-110px; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,170,60,.42),transparent 66%); pointer-events:none;
+  }
+  .dl-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:34px; align-items:center; position:relative; z-index:1}
+  .dl h3{margin:0 0 10px; font-size:23px; font-weight:900; letter-spacing:-.4px}
+  .dl .sub{margin:0 0 20px; font-size:13.5px; color:#D8BE9C; line-height:1.85}
+  .dl-tag{
+    display:inline-flex; align-items:center; gap:7px; font-size:11.5px; letter-spacing:.6px;
+    padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.18); color:#FFE0B2; margin-bottom:14px;
+  }
+  .copy-row{
+    display:flex; align-items:center; gap:10px; padding:11px 12px 11px 15px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+    border-radius:14px; margin-bottom:10px;
+  }
+  .copy-row .k{font-size:11.5px; color:#C9AC87; letter-spacing:.5px; white-space:nowrap}
+  .copy-row .v{
+    flex:1; min-width:0; font-size:13px; color:#FFF3E1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    font-family:"SFMono-Regular",Consolas,monospace; letter-spacing:.2px;
+  }
+  .copy-btn{
+    flex:none; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.1);
+    color:#FFE9CB; font-size:12px; font-weight:700; padding:6px 13px; border-radius:9px;
+    cursor:pointer; transition:.22s; font-family:inherit;
+  }
+  .copy-btn:hover{background:#F2A02A; border-color:#F2A02A; color:#3A2107}
+  .copy-btn.done{background:#6FBF73; border-color:#6FBF73; color:#0F2E11}
+  .warn{
+    display:flex; gap:9px; margin-top:16px; padding:11px 14px; border-radius:12px;
+    background:rgba(255,150,80,.12); border:1px solid rgba(255,160,90,.26);
+    font-size:12.5px; color:#FFD3AE; line-height:1.7;
+  }
+  .warn svg{width:15px;height:15px;flex:none;margin-top:2px}
+
+  /* ============ 模块卡片 ============ */
+  .mods{display:grid; grid-template-columns:repeat(2,1fr); gap:20px}
+  .mod{
+    padding:30px 30px 26px; border-radius:26px; background:#fff;
+    border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    transition:.36s cubic-bezier(.2,.7,.2,1); display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+  }
+  .mod::before{
+    content:""; position:absolute; inset:0 0 auto; height:3px;
+    background:linear-gradient(90deg,#FFC76B,#EE8A10); opacity:0; transition:.36s;
+  }
+  .mod:hover{transform:translateY(-5px); box-shadow:var(--shadow-md); border-color:#EBD2B0}
+  .mod:hover::before{opacity:1}
+  .mod-top{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+  .mod-ico{
+    width:50px;height:50px;border-radius:16px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#FFF0D8,#FFE0B6); color:#C9710A;
+    box-shadow:inset 0 1px 0 #fff, 0 8px 18px -12px rgba(200,113,10,.7);
+  }
+  .mod-ico svg{width:24px;height:24px}
+  .mod-top h3{margin:0; font-size:18px; font-weight:900; letter-spacing:-.3px}
+  .mod-top span{display:block; font-size:11.5px; color:var(--muted); letter-spacing:.8px; text-transform:uppercase}
+  .mod p{margin:0 0 16px; font-size:13.5px; color:var(--ink-2); line-height:1.85}
+  .mod ul{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:9px}
+  .mod li{display:flex; gap:9px; font-size:13px; color:var(--muted); line-height:1.65}
+  .mod li svg{width:14px;height:14px;flex:none;margin-top:4px;color:#E39322}
+  .mod-link{
+    margin-top:auto; display:inline-flex; align-items:center; gap:7px;
+    font-size:13px; font-weight:800; color:var(--amber-deep);
+  }
+  .mod-link svg{width:14px;height:14px; transition:transform .3s}
+  .mod:hover .mod-link svg{transform:translateX(4px)}
+
+  /* ============ 进阶教程 ============ */
+  .adv{display:grid; grid-template-columns:1.15fr .85fr; gap:20px}
+  .adv-card{
+    position:relative; padding:32px; border-radius:26px; overflow:hidden;
+    display:flex; flex-direction:column; min-height:230px;
+    transition:.36s cubic-bezier(.2,.7,.2,1);
+  }
+  .adv-card:hover{transform:translateY(-5px)}
+  .adv-a{
+    background:linear-gradient(140deg,#FFF3DE,#FFE3B8); color:#3A2308;
+    border:1px solid #F6D9AC; box-shadow:var(--shadow-md);
+  }
+  .adv-a::after{
+    content:""; position:absolute; width:280px;height:280px;border-radius:50%;
+    right:-80px; bottom:-120px; background:radial-gradient(circle,rgba(242,160,42,.5),transparent 65%);
+  }
+  .adv-b{
+    background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm);
+  }
+  .adv-kicker{
+    font-size:11.5px; letter-spacing:1.4px; font-weight:900; color:#B87313; margin-bottom:12px;
+    display:inline-flex; align-items:center; gap:7px;
+  }
+  .adv-b .adv-kicker{color:var(--muted)}
+  .adv-card h3{margin:0 0 10px; font-size:21px; font-weight:900; letter-spacing:-.4px; line-height:1.45; position:relative; z-index:1}
+  .adv-card p{margin:0 0 22px; font-size:13.5px; line-height:1.85; color:var(--ink-2); position:relative; z-index:1; max-width:38ch}
+  .adv-b p{color:var(--muted)}
+  .pill{
+    display:inline-flex; align-self:flex-start; align-items:center; gap:7px; margin-top:auto;
+    padding:10px 17px; border-radius:999px; font-size:13px; font-weight:800;
+    background:#2C1D0E; color:#FFEBCB; position:relative; z-index:1;
+    transition:.26s;
+  }
+  .pill:hover{background:#DE7A08; color:#fff}
+  .pill.light{background:#FFF1DC; color:var(--amber-deep); border:1px solid #F3DCBB}
+  .pill.light:hover{background:var(--amber-deep); color:#fff; border-color:var(--amber-deep)}
+  .pill svg{width:14px;height:14px}
+
+  /* ============ 章节目录 ============ */
+  .toc{
+    background:#fff; border:1px solid var(--line); border-radius:26px; overflow:hidden;
+    box-shadow:var(--shadow-sm);
+  }
+  .toc-row{
+    display:flex; align-items:center; gap:18px; padding:19px 26px;
+    border-bottom:1px solid #F8EDDD; transition:.26s; position:relative;
+  }
+  .toc-row:last-child{border-bottom:none}
+  .toc-row:hover{background:#FFFAF0}
+  .toc-row:hover .toc-arrow{transform:translateX(4px); color:var(--amber-deep)}
+  .toc-no{
+    font-size:12px; font-weight:900; color:#C9A877; letter-spacing:1px; min-width:26px;
+    font-variant-numeric:tabular-nums;
+  }
+  .toc-main{flex:1; min-width:0}
+  .toc-main b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.1px}
+  .toc-main span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+  .toc-arrow{width:16px;height:16px; color:#C9B79E; transition:.26s; flex:none}
+
+  /* ============ FAQ ============ */
+  .faq{
+    display:flex; align-items:center; gap:24px; padding:32px 34px; border-radius:26px;
+    background:linear-gradient(120deg,#FFF8EC,#FFF1DC); border:1px solid #F5DFC0;
+    box-shadow:var(--shadow-sm); flex-wrap:wrap;
+  }
+  .faq-ico{
+    width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;
+    background:#fff; color:var(--amber-deep); box-shadow:var(--shadow-sm);
+  }
+  .faq-ico svg{width:26px;height:26px}
+  .faq-txt{flex:1; min-width:220px}
+  .faq-txt h3{margin:0 0 6px; font-size:18px; font-weight:900; letter-spacing:-.3px}
+  .faq-txt p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.8}
+
+  /* ============ Footer ============ */
+  footer{
+    max-width:var(--maxw); margin:76px auto 0; padding:30px 28px 46px;
+    border-top:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted);
+  }
+  footer .f-brand{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--ink-2)}
+  footer .f-dot{width:5px;height:5px;border-radius:50%;background:#E0C9A8}
+
+  /* ============ 右侧进度点 ============ */
+  .rail{
+    position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:50;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .rail a{
+    display:flex; align-items:center; justify-content:flex-end; gap:9px;
+    font-size:11.5px; color:transparent; transition:.28s; position:relative;
+  }
+  .rail a i{
+    width:7px;height:7px;border-radius:50%; background:#E1CDB2; transition:.28s; flex:none;
+  }
+  .rail a span{
+    opacity:0; transform:translateX(6px); transition:.28s; white-space:nowrap;
+    background:rgba(44,29,14,.9); color:#FFEBD0; padding:4px 10px; border-radius:8px; font-weight:600;
+  }
+  .rail a:hover span, .rail a.active span{opacity:1; transform:none}
+  .rail a:hover i{background:var(--amber)}
+  .rail a.active i{background:var(--amber-deep); transform:scale(1.35); box-shadow:0 0 0 4px rgba(242,160,42,.16)}
+
+  /* ============ 动效 ============ */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1; transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}
+  .reveal[data-d="2"]{transition-delay:.16s}
+  .reveal[data-d="3"]{transition-delay:.24s}
+
+  /* ============ 灯箱 ============ */
+  .lb{
+    position:fixed; inset:0; z-index:100; display:none; place-items:center; padding:40px;
+    background:rgba(34,23,12,.86); backdrop-filter:blur(8px);
+  }
+  .lb.open{display:grid}
+  .lb img{max-width:96vw; max-height:90vh; border-radius:14px; box-shadow:0 40px 100px rgba(0,0,0,.5); animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{opacity:0; transform:scale(.96)}to{opacity:1; transform:scale(1)}}
+  .lb-close{
+    position:absolute; top:26px; right:30px; width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff;
+    font-size:20px; cursor:pointer; display:grid; place-items:center;
+  }
+
+  /* ============ Toast ============ */
+  .toast{
+    position:fixed; left:50%; bottom:38px; transform:translate(-50%,20px); z-index:120;
+    background:#2C1D0E; color:#FFEBCB; padding:11px 22px; border-radius:999px;
+    font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.3s;
+    box-shadow:0 18px 40px -14px rgba(44,29,14,.7);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:1000px){
+    .rail{display:none}
+    .adv{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .nav-links a:not(.nav-cta){display:none}
+    .hero{padding:52px 20px 0}
+    .section{padding:56px 20px 0}
+    .steps{grid-template-columns:1fr}
+    .mods{grid-template-columns:1fr}
+    .dl-grid{grid-template-columns:1fr; gap:24px}
+    .dl{padding:26px 22px}
+    .sec-head{flex-wrap:wrap; gap:12px}
+    .sec-line{display:none}
+    .faq{padding:26px 22px}
+    .stat{flex:1 1 40%}
+    .stat + .stat::before{display:none}
+    .toc-row{padding:16px 18px; gap:12px}
+    h1{letter-spacing:-.8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    .reveal{opacity:1; transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6"/></svg>
+      </span>
+      <span>爱丽丝 AI 工具箱<small>ALICE AI TOOLBOX · 使用教程</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#start">快速上手</a>
+      <a href="#download">下载安装</a>
+      <a href="#modules">功能模块</a>
+      <a href="#chapters">全部章节</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-cta" href="#download">开始使用</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<main id="top">
+  <section class="hero">
+    <span class="chip reveal"><span class="dot"></span>使用教程 · Windows 桌面端</span>
+    <h1 class="reveal" data-d="1">爱丽丝 <em>AI 工具箱</em><br />从下载到出片的完整上手路径</h1>
+    <p class="lede reveal" data-d="2">
+      这里有软件下载、API 配置、界面导览与各模块教程。按顺序走一遍，你就能从零开始，把想法变成一条完整的视频。
+    </p>
+    <div class="hero-actions reveal" data-d="3">
+      <a class="btn btn-primary" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        下载安装包
+      </a>
+      <a class="btn btn-ghost" href="#start">
+        先看快速上手
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats reveal" data-d="3">
+      <div class="stat"><b>9</b><span>章节教程</span></div>
+      <div class="stat"><b>4</b><span>核心功能模块</span></div>
+      <div class="stat"><b>3</b><span>步即可上手</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 01 界面总览 ===== -->
+  <section class="section" id="overview">
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div class="sec-title">
+        <h2>先看一眼界面</h2>
+        <p>四个模块卡片，对应四种创作入口</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="shot-wrap reveal" data-d="1">
+      <div class="shot-bar"><i></i><i></i><i></i><span>爱丽丝 AI 工具箱 · 首页</span></div>
+      <div class="shot" id="shot">
+        <img src="assets/overview.png" alt="爱丽丝 AI 工具箱首页界面总览：无限画布、项目管理、工具箱、设置四个模块卡片" />
+      </div>
+      <div class="shot-cap">
+        <span><b>首页总览</b> · 选择任意模块卡片，即可开始你的创作之旅</span>
+        <span class="zoom-hint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+          点击放大
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 快速开始 ===== -->
+  <section class="section" id="start">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div class="sec-title">
+        <h2>三步开始使用</h2>
+        <p>安装 → 配 Key → 开画布</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-no">01</span>
+        <div class="step-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        </div>
+        <h3>下载并安装</h3>
+        <p>打开网盘链接下载工具压缩包，解压后直接运行安装即可使用。</p>
+      </article>
+
+      <article class="step reveal" data-d="1">
+        <span class="step-no">02</span>
+        <div class="step-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="12" cy="15" r="2.6"/><path d="M12 11.5v1M12 17.5v.8"/></svg>
+        </div>
+        <h3>设置 API Key</h3>
+        <p>使用 AI 大模型前必须完成这一步，把模型服务商的 Key 填进 <code>设置 → API 配置</code>。</p>
+      </article>
+
+      <article class="step reveal" data-d="2">
+        <span class="step-no">03</span>
+        <div class="step-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+        </div>
+        <h3>进入创作</h3>
+        <p>在无限画布搭流程，或在项目工作台统一管理素材，一步步把剧本变成成片。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 03 下载 ===== -->
+  <section class="section" id="download">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div class="sec-title">
+        <h2>软件下载</h2>
+        <p>点击下方网盘链接，下载工具压缩包</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="dl reveal">
+      <div class="dl-grid">
+        <div>
+          <span class="dl-tag">通过网盘分享的文件 · 爱丽丝 AI 工具箱</span>
+          <h3>夸克网盘下载</h3>
+          <p class="sub">下载完成后解压，直接运行安装即可使用。<br />复制下面的链接和提取码，打开夸克网盘保存即可。</p>
+          <div class="warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v5"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/><path d="M10.3 3.9 2.6 17.4A2 2 0 0 0 4.3 20.4h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+            <span>注意：软件目前不支持 Mac，请使用 Windows 电脑安装。</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="copy-row">
+            <span class="k">网盘链接</span>
+            <span class="v" id="dlLink">https://pan.quark.cn/s/bb60a3be7681</span>
+            <button class="copy-btn" data-copy="dlLink">复制</button>
+          </div>
+          <div class="copy-row">
+            <span class="k">提取码</span>
+            <span class="v" id="dlCode">U4kK</span>
+            <button class="copy-btn" data-copy="dlCode">复制</button>
+          </div>
+          <a class="btn btn-primary" style="margin-top:16px; justify-content:center; width:100%" href="https://pan.quark.cn/s/bb60a3be7681" target="_blank" rel="noopener">
+            打开网盘链接
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 功能模块 ===== -->
+  <section class="section" id="modules">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div class="sec-title">
+        <h2>核心功能模块</h2>
+        <p>四个入口，覆盖从素材到成片的全流程</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="mods">
+      <article class="mod reveal">
+        <div class="mod-top">
+          <div class="mod-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 3.5c-3 0-6 1.5-8.5 4S6 13.5 6 16.5"/><path d="M6 16.5 3 20h6"/><path d="M18.5 3.5c0 3-1.5 6-4 8.5"/><path d="M20 6.5 17 3"/></svg>
+          </div>
+          <div>
+            <h3>无限画布</h3>
+            <span>Infinite Canvas</span>
+          </div>
+        </div>
+        <p>在可拖拽画布中整理图片、视频和文本素材，通过节点连线编排生成流程。</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>画布项目新建、重命名、删除与封面预览</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>图片、视频、文本素材节点统一编排</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>拖线即可创建下游生成节点</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>结果沉淀在节点历史，支持复制与删除</li>
+        </ul>
+        <a class="mod-link" href="https://my.feishu.cn/wiki/DG0bwrxxGix1VJkloetcJbIJn9f" target="_blank" rel="noopener">
+          进入无限画布教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="mod reveal" data-d="1">
+        <div class="mod-top">
+          <div class="mod-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h7A1.5 1.5 0 0 1 19 9.5v8A1.5 1.5 0 0 1 17.5 19h-13A1.5 1.5 0 0 1 3 17.5z"/><path d="M8.5 13h5"/></svg>
+          </div>
+          <div>
+            <h3>项目工作台</h3>
+            <span>Project Workspace</span>
+          </div>
+        </div>
+        <p>从项目创建到剧本导入、资产管理到备份导出，都在这里统一处理。</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>项目创建、封面设置与快速打开</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>角色、场景、物品、生物资产管理</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>剧本导入、AI 分析与分集分镜落库</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>项目备份导入与批量导出</li>
+        </ul>
+        <a class="mod-link" href="https://my.feishu.cn/wiki/AN2zw6pUbirZOtkCB0Ec2aQxnzr" target="_blank" rel="noopener">
+          进入项目工作台教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="mod reveal" data-d="1">
+        <div class="mod-top">
+          <div class="mod-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8.5" width="18.4" height="11.5" rx="2.2"/><path d="M8.5 8.5V6.2A2.2 2.2 0 0 1 10.7 4h2.6a2.2 2.2 0 0 1 2.2 2.2v2.3"/><path d="M9 13v3M15 13v3"/></svg>
+          </div>
+          <div>
+            <h3>工具箱</h3>
+            <span>Toolbox</span>
+          </div>
+        </div>
+        <p>聚合全部创作子功能，覆盖生成、反推、预览、提示词与教程入口。</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>角色生成、场景生成与宠物生成</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>分镜生成、分镜提示词与生图联动</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>360° 全景预览与导出</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>提示词宝典、图片反推、视频反推</li>
+        </ul>
+        <a class="mod-link" href="https://my.feishu.cn/wiki/GreZwI6dwiHH2Vk9ex4ct8Sznzf" target="_blank" rel="noopener">
+          进入工具箱教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <article class="mod reveal" data-d="2">
+        <div class="mod-top">
+          <div class="mod-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.11a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.11A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.11a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.11a1.7 1.7 0 0 0-1.49 1z"/></svg>
+          </div>
+          <div>
+            <h3>设置</h3>
+            <span>Settings</span>
+          </div>
+        </div>
+        <p>集中管理模型配置、应用偏好、奖励信息与本地数据备份。</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>统一 API 配置与默认模型绑定</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>通用设置、更新检查</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>邀请奖励</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>数据备份导出、恢复与迁移</li>
+        </ul>
+        <a class="mod-link" href="https://my.feishu.cn/wiki/TWOFw9AiBiw7chkeNxLcld7Nnsd" target="_blank" rel="noopener">
+          查看 API Key 设置
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 05 进阶教程 ===== -->
+  <section class="section" id="advanced">
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div class="sec-title">
+        <h2>进阶玩法</h2>
+        <p>想再省一点、再快一点，从这两篇开始</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="adv">
+      <article class="adv-card adv-a reveal">
+        <span class="adv-kicker">成本优化 · 云端部署</span>
+        <h3>MiniMax H3 云端部署<br />把 AI 生成视频的价格打到地板价</h3>
+        <p>不想被本地显卡限制？跟着 ComfyUI 云端部署教程，把生成任务放到云端跑。</p>
+        <a class="pill" href="https://my.feishu.cn/wiki/Ef5uw9HxFinmWmkPbO8cKtoWnnh" target="_blank" rel="noopener">
+          查看云端部署教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <article class="adv-card adv-b reveal" data-d="1">
+        <span class="adv-kicker">完整流程 · 视频教程</span>
+        <h3>从剧本到生成视频</h3>
+        <p>一条完整链路：导入剧本、拆分分镜、生成画面，最后一键成片。</p>
+        <a class="pill light" href="https://my.feishu.cn/wiki/AN2zw6pUbirZOtkCB0Ec2aQxnzr" target="_blank" rel="noopener">
+          观看完整教程
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 06 全部章节 ===== -->
+  <section class="section" id="chapters">
+    <div class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div class="sec-title">
+        <h2>全部章节</h2>
+        <p>按顺序阅读，或直接跳到你需要的那一节</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="toc reveal">
+      <a class="toc-row" href="#download">
+        <span class="toc-no">01</span>
+        <span class="toc-main"><b>软件下载</b><span>网盘下载与安装说明</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/Ef5uw9HxFinmWmkPbO8cKtoWnnh" target="_blank" rel="noopener">
+        <span class="toc-no">02</span>
+        <span class="toc-main"><b>MiniMax H3 云端部署</b><span>ComfyUI（MiniMaxH3 云端部署）教程</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/AN2zw6pUbirZOtkCB0Ec2aQxnzr" target="_blank" rel="noopener">
+        <span class="toc-no">03</span>
+        <span class="toc-main"><b>从剧本到生成视频完整视频教程</b><span>项目工作台（一键成片）</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="#overview">
+        <span class="toc-no">04</span>
+        <span class="toc-main"><b>界面总览</b><span>首页四个核心模块</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/TWOFw9AiBiw7chkeNxLcld7Nnsd" target="_blank" rel="noopener">
+        <span class="toc-no">05</span>
+        <span class="toc-main"><b>设置 API Key</b><span>使用 AI 大模型前必须完成的配置</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/DG0bwrxxGix1VJkloetcJbIJn9f" target="_blank" rel="noopener">
+        <span class="toc-no">06</span>
+        <span class="toc-main"><b>无限画布</b><span>节点式创作与素材编排</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/AN2zw6pUbirZOtkCB0Ec2aQxnzr" target="_blank" rel="noopener">
+        <span class="toc-no">07</span>
+        <span class="toc-main"><b>项目工作台</b><span>项目、资产与剧本的统一管理</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/GreZwI6dwiHH2Vk9ex4ct8Sznzf" target="_blank" rel="noopener">
+        <span class="toc-no">08</span>
+        <span class="toc-main"><b>工具箱</b><span>生成、反推、预览与提示词入口</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="toc-row" href="https://my.feishu.cn/wiki/QmY7wlWwxiukq2kLPdlczb1dnkd" target="_blank" rel="noopener">
+        <span class="toc-no">09</span>
+        <span class="toc-main"><b>常见问题解决方案</b><span>遇到问题先看这里</span></span>
+        <svg class="toc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 07 FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="sec-head reveal">
+      <div class="sec-num">07</div>
+      <div class="sec-title">
+        <h2>遇到问题了？</h2>
+        <p>大部分问题都能在这里找到答案</p>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="faq reveal">
+      <div class="faq-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.6-.4L3 21l1.6-4.2A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .9-1 1.6v.4"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="faq-txt">
+        <h3>常见问题解决方案</h3>
+        <p>安装报错、API 配置失败、生成卡住……先翻一遍这份汇总，多数问题都有现成解法。</p>
+      </div>
+      <a class="btn btn-primary" href="https://my.feishu.cn/wiki/QmY7wlWwxiukq2kLPdlczb1dnkd" target="_blank" rel="noopener">
+        打开问题汇总
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-brand">
+    <span class="brand-mark" style="width:24px;height:24px;border-radius:8px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6"/></svg>
+    </span>
+    爱丽丝 AI 工具箱
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span>使用教程</span><span class="f-dot"></span><span>适用于 Windows 桌面端</span>
+  </div>
+</footer>
+
+<!-- ===== 右侧进度点 ===== -->
+<div class="rail" id="rail">
+  <a href="#overview" data-target="overview"><span>界面总览</span><i></i></a>
+  <a href="#start" data-target="start"><span>快速上手</span><i></i></a>
+  <a href="#download" data-target="download"><span>下载安装</span><i></i></a>
+  <a href="#modules" data-target="modules"><span>功能模块</span><i></i></a>
+  <a href="#advanced" data-target="advanced"><span>进阶玩法</span><i></i></a>
+  <a href="#chapters" data-target="chapters"><span>全部章节</span><i></i></a>
+  <a href="#faq" data-target="faq"><span>常见问题</span><i></i></a>
+</div>
+
+<!-- ===== 灯箱 ===== -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <img id="lbImg" src="" alt="界面总览大图" />
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function () {
+  /* ---- 滚动渐显 ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- 复制 ---- */
+  var toast = document.getElementById('toast'), tTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast('已复制：' + text);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = (el ? el.textContent : '').trim();
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('已复制：' + text);
+        }).catch(function () { legacyCopy(text); });
+      } else {
+        legacyCopy(text);
+      }
+      btn.classList.add('done');
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.classList.remove('done'); btn.textContent = old; }, 1500);
+    });
+  });
+
+  /* ---- 灯箱 ---- */
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      shot = document.getElementById('shot'),
+      lbClose = document.getElementById('lbClose');
+  function openLb() {
+    lbImg.src = shot.querySelector('img').src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  shot.addEventListener('click', openLb);
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+  });
+
+  /* ---- 右侧进度点 ---- */
+  var railLinks = document.querySelectorAll('#rail a');
+  var sections = Array.prototype.map.call(railLinks, function (a) {
+    return document.getElementById(a.getAttribute('data-target'));
+  });
+  function onScroll() {
+    var pos = window.scrollY + window.innerHeight * 0.38;
+    var idx = -1;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.offsetTop <= pos) idx = i;
+    });
+    railLinks.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }
+  }, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
